@@ -1,0 +1,9 @@
+*.md
+*.yaml
+.next
+node_modules
+apps/api/.venv
+apps/api/.pytest_cache
+apps/api/alembic/versions/*.pyc
+coverage
+dist

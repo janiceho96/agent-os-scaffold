@@ -1,0 +1,46 @@
+{
+  "name": "agent-os",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": "8.5.26",
+      "sharp": "0.35.0"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @agent-os/web --filter @agent-os/api dev",
+    "dev:web": "pnpm --filter @agent-os/web dev",
+    "dev:api": "pnpm --filter @agent-os/api dev",
+    "build": "pnpm --filter @agent-os/web build",
+    "start": "pnpm --filter @agent-os/web start",
+    "lint": "pnpm --filter @agent-os/shared lint && pnpm --filter @agent-os/web lint && pnpm --filter @agent-os/api lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @agent-os/shared test && pnpm --filter @agent-os/api test",
+    "typecheck": "pnpm --filter @agent-os/shared typecheck && pnpm --filter @agent-os/web typecheck && pnpm --filter @agent-os/api typecheck",
+    "db:migrate": "pnpm --filter @agent-os/api db:migrate",
+    "smoke": "python scripts/smoke_services.py",
+    "perf:smoke": "python scripts/performance_smoke.py",
+    "quality:smoke": "python scripts/research_quality_smoke.py",
+    "readiness:check": "python scripts/production_readiness.py",
+    "production:preflight": "python scripts/production_preflight.py",
+    "worker:restart:smoke": "python scripts/worker_restart_smoke.py",
+    "sse:proxy:smoke": "python scripts/sse_proxy_smoke.py",
+    "otel:receipt:smoke": "python scripts/otel_receipt_smoke.py",
+    "backup:restore:smoke": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/backup_restore_smoke.ps1",
+    "sbom:generate": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sbom.ps1"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "8.19.1",
+    "@typescript-eslint/parser": "8.19.1",
+    "@types/node": "22.10.5",
+    "eslint": "8.57.1",
+    "prettier": "3.4.2",
+    "typescript": "5.7.2"
+  }
+}
